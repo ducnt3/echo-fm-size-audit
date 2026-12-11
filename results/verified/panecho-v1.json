@@ -1,0 +1,203 @@
+{
+ "run": "panecho-v1",
+ "n_shards": 40,
+ "n_videos": 10030,
+ "outputs_sha256": "8d624f12ce532d5929d0a8a362c9c66023c5b2c4adbff3dc8ae285888a990277",
+ "shards": [
+  {
+   "file": "results/runs/panecho-v1/shard-000-of-040.npz",
+   "sha256": "6d7e9608551f0873317853edecfaa46c6bf8dbe7d67ae05e16eacd2f390a43c7"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-001-of-040.npz",
+   "sha256": "fa7fe484fcd5d24302dc298426378a69fd4bac85dde63995caba28b780b3439a"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-002-of-040.npz",
+   "sha256": "458b888ab85cb5064d4957dc651e300a77fb81ae0117a79b6cc992bf33356408"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-003-of-040.npz",
+   "sha256": "6e65ce6d11f172c5ed1aba140f7eca54bdaf7146fb4c78da42f69d924dbe9349"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-004-of-040.npz",
+   "sha256": "bf42fe2434de4ceec6fe6ae3e9ac49beac678e5db2a94e59bf66c0620fee5cfd"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-005-of-040.npz",
+   "sha256": "2997e0a05b03694b931ae2bae0ec0260d3feef1469c73772f818ab3a1a749e32"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-006-of-040.npz",
+   "sha256": "667f7b0e677e090650c85b95e41b7243de5e55df73b4ea4b64cbed81a5fb4f71"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-007-of-040.npz",
+   "sha256": "5c9eaf70430db72a3ce5fee7f38de9cd2de94a0aaaf497a91c2b811934b9f143"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-008-of-040.npz",
+   "sha256": "87b8988e85dc04493ab25ea8c5524a89c875921de6b662c93a6be41bdc281216"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-009-of-040.npz",
+   "sha256": "c93faba56a4d10b9f3c8798e3684052ee2c89ff50ffd52f8a92b8199522af320"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-010-of-040.npz",
+   "sha256": "0232888b054cc58cd542e81ad82b238aeb8a11ededd50635601d7f6f6e3a5e91"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-011-of-040.npz",
+   "sha256": "d337dc8111f28e85a519cb7f68a424ce33964877027580ab9c1d57c24a442c65"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-012-of-040.npz",
+   "sha256": "d3af3e67db1862eead5c8774a4a0a3e9bc111750dcca84fa29fd3b3eba73e118"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-013-of-040.npz",
+   "sha256": "5693b752460a9d166e9c9812877d851aedb0bd4b3b2669060b8b214816be21b9"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-014-of-040.npz",
+   "sha256": "04ef5c365fe90b1353d316cdcb208167d2daef3f5201c733fcfb689036155539"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-015-of-040.npz",
+   "sha256": "a6329fd6510c73cb5cac75d8b61159347da4cd0e2bde34a11dd97602e9b2245b"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-016-of-040.npz",
+   "sha256": "5f451a49a0be1310fedcc0d974d95c533544f490ebccc11789d317e1e3a4eb01"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-017-of-040.npz",
+   "sha256": "81bfa6240f2a2abc0c792f72a1f7ebf8dfa2c28db105ad26e141ab1a389c988f"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-018-of-040.npz",
+   "sha256": "69b5a1e9d5daee8cc1c477400cf0f72d65467e610684301a50bce8cc4b352914"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-019-of-040.npz",
+   "sha256": "f4d8af19023ae5d0c2730a48872b6179bfd5e1e557f0db31cd5078990554b978"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-020-of-040.npz",
+   "sha256": "58c6bde8c4f975717c1b25a5628ab1c74aea023cdad1267cc9c2c1dd3e58adb4"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-021-of-040.npz",
+   "sha256": "ea1aec584ff358b77465f36e65ecb4f7d98d3293c528fa51edd6dbac6e7febe1"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-022-of-040.npz",
+   "sha256": "2f7689a24adad65e85a988232d9d3a05fe2cab748c4f914b9fb78aba79cbff28"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-023-of-040.npz",
+   "sha256": "fe9fdad7bd40805a0de0001ac3bb2aee099bb8baa71cf4a9dca1410e9ac532c8"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-024-of-040.npz",
+   "sha256": "5cbaed332a57df3f800971310ad2f4cd8d9c2b8df3b89cab1f5cd81be8456e82"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-025-of-040.npz",
+   "sha256": "943870477fdc63568506f2f0fef8a30b86bc50aff1c3c806c73322af14188856"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-026-of-040.npz",
+   "sha256": "bc70744d0257351e96b13da7ec3691d370ae2cd2ec98958309468e63e4c22948"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-027-of-040.npz",
+   "sha256": "df6c5273d945bbe97db4311b2b26c762a1a641d5e69cd5ba4ee9f7a3f4b84f74"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-028-of-040.npz",
+   "sha256": "87f1ca46b2960efb5f9c5fe196e3d60135a7dc51209e901c5c3eda0813320f0f"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-029-of-040.npz",
+   "sha256": "a638184785c556b6400235087f54f95f062a2c2e5ac4ab337ae800cef9d82962"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-030-of-040.npz",
+   "sha256": "33c17a4f97790392d8b1232d0dd9f83290d2675345651a15c43bf95e9468cb8e"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-031-of-040.npz",
+   "sha256": "865bb9232b127059914f3193831513bfbda7983a41561ac5a275ea3e7ef4e6a6"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-032-of-040.npz",
+   "sha256": "43aacc150d0738c582cd8eac83f58390c1522a9a087b2435c689a34c84ff97f9"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-033-of-040.npz",
+   "sha256": "ad96ea4622b3fd5edd448343986e87539139b25cb58087120810a47a9fe12513"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-034-of-040.npz",
+   "sha256": "09a7781be675f349fa5ac0ac5db2f10ef15d14f1b5bb36b1a52293c3266c2eec"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-035-of-040.npz",
+   "sha256": "1a990822717924efb4010c61947fa9aa8de330f26890a08d6fdc58c0f8cea214"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-036-of-040.npz",
+   "sha256": "246d1511708242c04d1cb648e6a8a8940ba44359058f6a3150a9c4d692c1be13"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-037-of-040.npz",
+   "sha256": "e14a7c39991143493bcb0e39d7c79b8acec491471da939ca7107599b7862fdba"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-038-of-040.npz",
+   "sha256": "7c81f7b12c86717fe5647c064b5c8b0d502a48db612c86a215b514eb9409ffe3"
+  },
+  {
+   "file": "results/runs/panecho-v1/shard-039-of-040.npz",
+   "sha256": "d30a3c0c648333e3ceae55f726b2f4d25745e39823b84253f0514e10865bbfc4"
+  }
+ ],
+ "meta_first_shard": {
+  "model": "CarDS-Yale/PanEcho:836c46ef6bc4eace50b7dc36704ecef2d33affde",
+  "heads": [
+   "EF",
+   "LVEDV",
+   "LVESV"
+  ],
+  "conditions": [
+   "native_orig",
+   "native_reverse",
+   "native_shuffle",
+   "native_single",
+   "cycle_orig",
+   "cycle_reverse",
+   "cycle_shuffle",
+   "cycle_single",
+   "sparse_orig",
+   "sparse_reverse",
+   "sparse_shuffle",
+   "sparse_single"
+  ],
+  "n_clips": 4,
+  "seed": 20261210,
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.5.1+cu124",
+  "python": "3.11.10"
+ },
+ "basis": "Primary run for the preregistered confirmatory analysis (OSF w25md, frozen commit 32e3710). outputs_sha256 equals the hash recorded in research/preregistration.md, so the confirmatory analysis used these predictions unchanged. Runner code: commit 2a77745.",
+ "checklist": {
+  "all_videos_present_once": true,
+  "seed_and_conditions_recorded": true,
+  "model_revisions_pinned": true,
+  "rerun_sample_diff": "PENDING: re-run a sample of videos on a fresh environment and diff outputs"
+ }
+}

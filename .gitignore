@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.local
+# data: no raw videos or third-party annotations committed (licensing)
+data/cache/
+data/manifests/*.jsonl
+*.mp4
+*.zip
+# run outputs: raw predictions stay local; promoted, verified runs are copied to results/verified/
+results/runs/
+mlruns/
+mlflow.db
+results/analysis/**/long.parquet
+# patent drafts and filings stay local until the owner decides otherwise (research-framework.md section 11)
+ip/
+data/
+
+# paper build outputs
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/main.pdf

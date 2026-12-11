@@ -1,0 +1,107 @@
+{
+ "run": "panecho-ped-v1",
+ "n_shards": 16,
+ "n_videos": 3284,
+ "outputs_sha256": "2da5e76c5e6c729ba9f682173bdb211d4835a844ab837cc96503c88cafa6b765",
+ "shards": [
+  {
+   "file": "results/runs/panecho-ped-v1/shard-000-of-016.npz",
+   "sha256": "7256ef3ee0305a0e406a869dc6f42af7143efecd3efef230dde251f2180dd790"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-001-of-016.npz",
+   "sha256": "bdadddc496276b81e30a93165c97fa2718268e0397054bef758e4fa7c244b5d7"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-002-of-016.npz",
+   "sha256": "f6ea4e8d39cb235aad93ddf822d8e777321a38b0a9e7cf1698592cb7f15ed4ef"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-003-of-016.npz",
+   "sha256": "29115223c5339fdbf47b086235ab8a5c612efabca08ac08b424176af617320b0"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-004-of-016.npz",
+   "sha256": "a7f0852a898a47098a150c0b50388c2bd1e683604db40363375012487aa6901e"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-005-of-016.npz",
+   "sha256": "c554af1097923b1c55cb33dee334a05505c6f1218be9ed2ecf3421a3da5937e5"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-006-of-016.npz",
+   "sha256": "c8e98ffd006482f3f03a756bb3cb15b56e9784effc3653ef37e40138aea4f187"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-007-of-016.npz",
+   "sha256": "d674bb47a9a9f2ddd0504df97e418abe6f42d54071cd5e113dfb2c5f8bb5065e"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-008-of-016.npz",
+   "sha256": "8bfa1833efd6d63e7ee1dd3451ef83d1382c4f89c521b9f9ccf780a3b754a1ea"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-009-of-016.npz",
+   "sha256": "eb8f40cfce82d36fdd7be729470bf208cc8a4a40de45edf622d5e697d6efa6d6"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-010-of-016.npz",
+   "sha256": "134cb5806d92f7e9be248b1dff3fdb16bbf9d151e9a93a6f9536477471cb844f"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-011-of-016.npz",
+   "sha256": "151975386595801bb811cd81cb8bb07d5afb882cc8e03083c6f95424b0d829d9"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-012-of-016.npz",
+   "sha256": "4244816aaf1594b1bc697a70855d415212d1b20e2c49d909de43278236f475f3"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-013-of-016.npz",
+   "sha256": "c871b06fe6833457226d53f109ff0fbe6a8d9bce06bbb6ff627a235fcf569189"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-014-of-016.npz",
+   "sha256": "d87006e560eb39f119ed5fcfc4ab1185777947e534cb6996b1bc60e03d8f14f8"
+  },
+  {
+   "file": "results/runs/panecho-ped-v1/shard-015-of-016.npz",
+   "sha256": "c857852da1b375bb95d3aee679a198d49c9cad952c05e7c09551aa99520bdd85"
+  }
+ ],
+ "meta_first_shard": {
+  "model": "CarDS-Yale/PanEcho:836c46ef6bc4eace50b7dc36704ecef2d33affde",
+  "heads": [
+   "EF",
+   "LVEDV",
+   "LVESV"
+  ],
+  "conditions": [
+   "native_orig",
+   "native_reverse",
+   "native_shuffle",
+   "native_single",
+   "cycle_orig",
+   "cycle_reverse",
+   "cycle_shuffle",
+   "cycle_single",
+   "sparse_orig",
+   "sparse_reverse",
+   "sparse_shuffle",
+   "sparse_single"
+  ],
+  "n_clips": 4,
+  "seed": 20261210,
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.5.1+cu124",
+  "python": "3.11.10"
+ },
+ "basis": "Exploratory EchoNet-Pediatric replication (A4C, 3,284 videos), PanEcho. Analysis amendment recorded before any Pediatric statistic (research/decision_log.md 2026-12-11). Runner code: commit 520414e.",
+ "checklist": {
+  "all_videos_present_once": true,
+  "seed_and_conditions_recorded": true,
+  "model_revisions_pinned": true,
+  "rerun_sample_diff": "PENDING: re-run a sample of videos on a fresh environment and diff outputs"
+ }
+}

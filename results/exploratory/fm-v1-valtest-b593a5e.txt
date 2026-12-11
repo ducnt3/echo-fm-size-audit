@@ -1,0 +1,58 @@
+EXPLORATORY eval=valtest n=2565 (videos loaded 10030/10030) cuts=(106,150) cells={'ND-R': 103, 'D-P': 59, 'ND-P': 1626, 'D-R': 128}
+
+[echoprime native EF output]
+  native_orig:9.79  native_reverse:9.34  native_shuffle:9.93  native_single:10.18  cycle_orig:6.06  cycle_reverse:6.85  cycle_shuffle:5.94  cycle_single:10.11  sparse_orig:6.10  sparse_reverse:6.29  sparse_shuffle:6.31  sparse_single:10.06  (MAE)
+  native_orig     MAE  9.79 bias +8.23  reduced ND-D -0.70 [-2.61, +1.17]  preserved D-ND +0.97 [-0.56, +2.49]  slope/doubling -1.77 [-2.09, -1.48]
+  cycle_orig      MAE  6.06 bias +3.31  reduced ND-D -1.07 [-3.25, +1.19]  preserved D-ND +0.70 [-0.38, +1.77]  slope/doubling -1.35 [-1.68, -1.05]
+  sparse_orig     MAE  6.10 bias +2.02  reduced ND-D +2.46 [-0.01, +4.91]  preserved D-ND -0.07 [-1.39, +1.18]  slope/doubling -2.16 [-2.55, -1.78]
+  native_shuffle  MAE  9.93 bias -5.59  reduced ND-D +0.30 [-2.23, +2.92]  preserved D-ND -0.00 [-1.70, +1.59]  slope/doubling -2.52 [-2.95, -2.06]
+  native_single   MAE 10.18 bias +8.66  reduced ND-D -5.28 [-7.01, -3.52]  preserved D-ND +2.86 [+1.61, +4.10]  slope/doubling -0.29 [-0.48, -0.12]
+
+[echoprime native EF, linear recalibration fitted on TRAIN (EF = 1.219*pred -22.28)]
+  native_orig:8.13  native_reverse:8.56  native_shuffle:18.08  native_single:8.86  cycle_orig:8.27  cycle_reverse:12.44  cycle_shuffle:11.08  cycle_single:8.88  sparse_orig:9.49  sparse_reverse:10.59  sparse_shuffle:10.43  sparse_single:8.84  (MAE)
+  native_orig     MAE  8.13 bias -0.09  reduced ND-D +0.56 [-1.43, +2.61]  preserved D-ND +0.37 [-1.33, +2.03]  slope/doubling -2.16 [-2.54, -1.78]
+  cycle_orig      MAE  8.27 bias -6.08  reduced ND-D +0.11 [-2.34, +2.63]  preserved D-ND +0.04 [-1.13, +1.23]  slope/doubling -1.65 [-2.04, -1.26]
+  sparse_orig     MAE  9.49 bias -7.65  reduced ND-D +4.41 [+1.64, +7.25]  preserved D-ND -0.89 [-2.39, +0.56]  slope/doubling -2.63 [-3.12, -2.16]
+  native_shuffle  MAE 18.08 bias -16.93  reduced ND-D +1.78 [-1.12, +4.65]  preserved D-ND -0.81 [-2.77, +1.02]  slope/doubling -3.07 [-3.63, -2.52]
+  native_single   MAE  8.86 bias +0.44  reduced ND-D -5.01 [-6.80, -3.23]  preserved D-ND +2.67 [+1.35, +3.96]  slope/doubling -0.36 [-0.56, -0.12]
+
+[echoclip native EF output]
+  native_orig:10.65  native_reverse:10.65  native_shuffle:10.65  native_single:10.22  cycle_orig:10.55  cycle_reverse:10.55  cycle_shuffle:10.55  cycle_single:10.13  sparse_orig:10.51  sparse_reverse:10.51  sparse_shuffle:10.51  sparse_single:10.12  (MAE)
+  native_orig     MAE 10.65 bias +9.23  reduced ND-D +11.25 [+8.07, +14.46]  preserved D-ND -0.67 [-2.44, +1.10]  slope/doubling -3.63 [-4.23, -3.01]
+  cycle_orig      MAE 10.55 bias +9.13  reduced ND-D +11.88 [+8.67, +15.13]  preserved D-ND -0.45 [-2.16, +1.25]  slope/doubling -3.66 [-4.27, -3.05]
+  sparse_orig     MAE 10.51 bias +9.14  reduced ND-D +11.68 [+8.47, +14.85]  preserved D-ND -0.55 [-2.25, +1.20]  slope/doubling -3.65 [-4.24, -3.07]
+  native_shuffle  MAE 10.65 bias +9.23  reduced ND-D +11.25 [+7.94, +14.51]  preserved D-ND -0.67 [-2.45, +1.10]  slope/doubling -3.63 [-4.22, -3.04]
+  native_single   MAE 10.22 bias +8.85  reduced ND-D +11.36 [+8.10, +14.59]  preserved D-ND -0.56 [-2.33, +1.18]  slope/doubling -3.61 [-4.21, -3.02]
+
+[echoclip native EF, linear recalibration fitted on TRAIN (EF = 0.716*pred +9.21)]
+  native_orig:6.98  native_reverse:6.98  native_shuffle:6.98  native_single:7.03  cycle_orig:6.98  cycle_reverse:6.98  cycle_shuffle:6.98  cycle_single:7.02  sparse_orig:6.96  sparse_reverse:6.96  sparse_shuffle:6.96  sparse_single:7.01  (MAE)
+  native_orig     MAE  6.98 bias +0.03  reduced ND-D +6.22 [+3.81, +8.59]  preserved D-ND +0.57 [-0.83, +1.96]  slope/doubling -2.60 [-3.05, -2.17]
+  cycle_orig      MAE  6.98 bias -0.04  reduced ND-D +6.67 [+4.27, +9.04]  preserved D-ND +0.73 [-0.69, +2.14]  slope/doubling -2.62 [-3.04, -2.18]
+  sparse_orig     MAE  6.96 bias -0.04  reduced ND-D +6.53 [+4.18, +8.84]  preserved D-ND +0.66 [-0.74, +2.04]  slope/doubling -2.61 [-3.02, -2.19]
+  native_shuffle  MAE  6.98 bias +0.03  reduced ND-D +6.22 [+3.78, +8.53]  preserved D-ND +0.57 [-0.86, +1.96]  slope/doubling -2.60 [-3.04, -2.16]
+  native_single   MAE  7.03 bias -0.25  reduced ND-D +6.30 [+3.98, +8.67]  preserved D-ND +0.65 [-0.73, +2.03]  slope/doubling -2.58 [-3.01, -2.18]
+  echoprime EF_nn_sd (neighbour spread, native_orig): mean 13.36; ND-R 13.50  D-P 14.03  ND-P 13.03  D-R 14.96
+
+[echoprime linear probe (ridge alpha=0.1, fit on TRAIN)]
+  native_orig:6.07  native_reverse:7.13  native_shuffle:21.30  native_single:9.37  cycle_orig:11.15  cycle_reverse:11.72  cycle_shuffle:10.38  cycle_single:9.35  sparse_orig:9.95  sparse_reverse:10.49  sparse_shuffle:10.55  sparse_single:9.37  (MAE)
+  native_orig     MAE  6.07 bias -0.14  reduced ND-D +7.08 [+4.90, +9.30]  preserved D-ND -2.66 [-4.59, -0.83]  slope/doubling -3.53 [-3.97, -3.07]
+  cycle_orig      MAE 11.15 bias +6.01  reduced ND-D +11.72 [+8.33, +15.15]  preserved D-ND -4.68 [-6.95, -2.43]  slope/doubling -3.25 [-4.02, -2.51]
+  sparse_orig     MAE  9.95 bias -1.89  reduced ND-D +12.20 [+8.54, +15.97]  preserved D-ND -4.95 [-7.74, -2.16]  slope/doubling -4.50 [-5.38, -3.64]
+  native_shuffle  MAE 21.30 bias -20.60  reduced ND-D +6.85 [+3.47, +10.24]  preserved D-ND -5.54 [-8.45, -2.71]  slope/doubling -5.63 [-6.45, -4.82]
+  native_single   MAE  9.37 bias -2.28  reduced ND-D -3.42 [-5.33, -1.48]  preserved D-ND +1.96 [+0.63, +3.28]  slope/doubling -1.27 [-1.55, -0.97]
+
+[echoclip linear probe (ridge alpha=1000, fit on TRAIN)]
+  native_orig:5.97  native_reverse:5.97  native_shuffle:5.97  native_single:6.06  cycle_orig:5.96  cycle_reverse:5.96  cycle_shuffle:5.96  cycle_single:6.10  sparse_orig:5.95  sparse_reverse:5.95  sparse_shuffle:5.95  sparse_single:6.14  (MAE)
+  native_orig     MAE  5.97 bias -0.19  reduced ND-D +7.75 [+5.51, +9.98]  preserved D-ND -1.64 [-3.24, -0.16]  slope/doubling -3.51 [-3.92, -3.07]
+  cycle_orig      MAE  5.96 bias -0.29  reduced ND-D +8.19 [+5.94, +10.47]  preserved D-ND -1.37 [-2.90, +0.07]  slope/doubling -3.51 [-3.94, -3.09]
+  sparse_orig     MAE  5.95 bias -0.28  reduced ND-D +7.94 [+5.67, +10.17]  preserved D-ND -1.47 [-2.99, +0.02]  slope/doubling -3.47 [-3.90, -3.05]
+  native_shuffle  MAE  5.97 bias -0.19  reduced ND-D +7.75 [+5.49, +10.03]  preserved D-ND -1.64 [-3.23, -0.07]  slope/doubling -3.51 [-3.93, -3.08]
+  native_single   MAE  6.06 bias -0.20  reduced ND-D +7.64 [+5.24, +9.97]  preserved D-ND -2.00 [-3.67, -0.36]  slope/doubling -3.52 [-3.98, -3.07]
+
+[echofm linear probe (ridge alpha=100, fit on TRAIN)]
+  native_orig:6.44  native_reverse:6.66  native_shuffle:7.72  native_single:33.66  cycle_orig:9.40  cycle_reverse:9.04  cycle_shuffle:7.43  cycle_single:33.46  sparse_orig:7.78  sparse_reverse:7.69  sparse_shuffle:7.47  sparse_single:33.33  (MAE)
+  native_orig     MAE  6.44 bias -0.16  reduced ND-D +4.58 [+2.57, +6.65]  preserved D-ND -3.09 [-4.70, -1.53]  slope/doubling -3.58 [-4.01, -3.16]
+  cycle_orig      MAE  9.40 bias +6.62  reduced ND-D +6.70 [+4.07, +9.32]  preserved D-ND -3.38 [-5.70, -1.07]  slope/doubling -4.19 [-4.85, -3.57]
+  sparse_orig     MAE  7.78 bias +0.92  reduced ND-D +5.49 [+3.04, +8.01]  preserved D-ND -2.91 [-4.85, -1.06]  slope/doubling -3.76 [-4.30, -3.24]
+  native_shuffle  MAE  7.72 bias +2.70  reduced ND-D +3.57 [+1.21, +5.99]  preserved D-ND -2.41 [-4.28, -0.54]  slope/doubling -4.14 [-4.60, -3.66]
+  native_single   MAE 33.66 bias +33.66  reduced ND-D +3.09 [+0.77, +5.53]  preserved D-ND -2.59 [-4.33, -0.83]  slope/doubling -4.19 [-4.67, -3.72]

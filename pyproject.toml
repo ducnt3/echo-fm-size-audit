@@ -1,0 +1,22 @@
+[project]
+name = "echo-fm-temporal-audit"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["lab-core"]
+
+[project.optional-dependencies]
+gpu = ["lab-core[gpu]"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+lab-core = { path = "../lab-core", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: requires CUDA GPU and model weights"]
+addopts = "-m 'not gpu'"

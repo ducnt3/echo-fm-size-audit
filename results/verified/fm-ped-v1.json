@@ -1,0 +1,126 @@
+{
+ "run": "fm-ped-v1",
+ "n_shards": 16,
+ "n_videos": 3284,
+ "outputs_sha256": "2d3b76f2bb43a6a97fc81434be24f90efd96f7f6417d09c7c0b716ca8b8bd422",
+ "shards": [
+  {
+   "file": "results/runs/fm-ped-v1/shard-000-of-016.npz",
+   "sha256": "56cd86809945646e7cfcc9b438baaa307c55a1df24d526ac134d694f0b2cfd32"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-001-of-016.npz",
+   "sha256": "5b78eacec8c14d47db3a87c4d7289b4f001c4415b46213ad55cd7d2ce828382f"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-002-of-016.npz",
+   "sha256": "0bfc057fa6a04e918c6f44e07f1d3fb989d1b55d58fab46782daa7915930f00a"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-003-of-016.npz",
+   "sha256": "c14bcd0df517c8d3f36545cceef02f82a24d02465b179d544318ef9802950b88"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-004-of-016.npz",
+   "sha256": "31bd2b83bbccddb99684987a2c0cc91d33ba89449bd1d6c7dc2c683d53fc1e40"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-005-of-016.npz",
+   "sha256": "af536a8ae6a9ca3476baa6c148446e336e5abac439d5986d631639822be112a2"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-006-of-016.npz",
+   "sha256": "00bb4c762ba2584dfc78169434193ac7a99c357e463ed5267b25b55470cb9cb8"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-007-of-016.npz",
+   "sha256": "5f232d88b9d6b8421574ac50cb5a325c1b2e5e07eaab313afdbe4f93efb15be0"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-008-of-016.npz",
+   "sha256": "06b4593175f98ba11e4347608c0f99717fdac3415607b2dc8bf90cad1b990b99"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-009-of-016.npz",
+   "sha256": "5ff82cdd261646299be92487b4511d3dc8297fe296f0da78e2e1717af9bc95a3"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-010-of-016.npz",
+   "sha256": "986aa6127cc9c9e1989c2b4729a7ad4c79cb3a5d59f7f2d5d8ddb6bc1b68f08f"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-011-of-016.npz",
+   "sha256": "4ecbf34f300c973f74d52d361dcfd20acd513cfb67e84aec4e97d6ef29f5d83e"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-012-of-016.npz",
+   "sha256": "e7f0984c267d1e3f3018bd78021f2b37e987a3831e879fd7377445dd8ac67a2a"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-013-of-016.npz",
+   "sha256": "93ddce7bc16355c56f949d9d5abe3a0298943a07caa8bbd6f6a8ac8be95f3296"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-014-of-016.npz",
+   "sha256": "5e82ad55771b2ade6bb59dae8210b70570c0a93cde73d715913876f2dd62891b"
+  },
+  {
+   "file": "results/runs/fm-ped-v1/shard-015-of-016.npz",
+   "sha256": "0e991687e5e627af0c98c4674793f5e4fc28f626fb16f750df57f93b011b7197"
+  }
+ ],
+ "meta_first_shard": {
+  "models": {
+   "echoprime": {
+    "ref": "echonet/EchoPrime@890d979c77431c55bad530821a0f302ad986d0cb (PR #23 merge) + release v1.0.0 assets model_data.zip, candidate_embeddings_p1.pt, candidate_embeddings_p2.pt",
+    "heads": [
+     "EF",
+     "EF_nn_sd"
+    ],
+    "emb_dim": 512,
+    "seconds": 132.7
+   },
+   "echoclip": {
+    "ref": "hf:mkaichristensen/echo-clip@2c66a65d0693e2fefda093de7fc8b05b2f8031ee (open_clip_pytorch_model.bin sha256 016e26e15da539b3a97dec89d7fa9a30f106e1c38d36ce64789cb99420786fe0); protocol from echonet/echo_CLIP@23cd3278b5b62beabc101e07feb461e905ac3180",
+    "heads": [
+     "EF"
+    ],
+    "emb_dim": 512,
+    "seconds": 132.5
+   },
+   "echofm": {
+    "ref": "SekeunKim/EchoFM@f5b6821211a530fe82df9c06dc74105a5d510638 + hf:sekeun/EchoFM@7cad99f6adcb0e209dd4a8134af22dc2d3e59bf6 (echofm_vitl.pth sha256 fb89f4984794f5d6ae353c804c1d6c328a387239aa6b8dfb43f3a1fe3db90892)",
+    "heads": [],
+    "emb_dim": 1024,
+    "seconds": 479.4
+   }
+  },
+  "conditions": [
+   "native_orig",
+   "native_reverse",
+   "native_shuffle",
+   "native_single",
+   "cycle_orig",
+   "cycle_reverse",
+   "cycle_shuffle",
+   "cycle_single",
+   "sparse_orig",
+   "sparse_reverse",
+   "sparse_shuffle",
+   "sparse_single"
+  ],
+  "n_clips": 4,
+  "seed": 20261210,
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.5.1+cu124",
+  "python": "3.11.10"
+ },
+ "basis": "Exploratory EchoNet-Pediatric replication (A4C, 3,284 videos), EchoPrime, EchoCLIP, EchoFM. Runner code: commit 520414e.",
+ "checklist": {
+  "all_videos_present_once": true,
+  "seed_and_conditions_recorded": true,
+  "model_revisions_pinned": true,
+  "rerun_sample_diff": "PENDING: re-run a sample of videos on a fresh environment and diff outputs"
+ }
+}

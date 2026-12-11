@@ -1,0 +1,436 @@
+\documentclass[arxiv]{melba}
+\usepackage{amsmath}
+\setlength{\emergencystretch}{2em}
+\input{tables/numbers}
+\input{tables/pediatric-numbers}
+\setcounter{dbltopnumber}{3}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.8}
+\newcommand{\coderepo}{\textit{[public repository and Zenodo DOI, added at release]}}
+
+\melbaid{YYYY:NNN}
+\doi{10.59275/j.melba.YYYY-AAAA}
+\melbaauthors{Duc Nguyen Tien}
+\email{duc@ducnt.dev}
+\volume{N}
+\firstpageno{1}
+\melbayear{2026}
+\datesubmitted{2026-12}
+\datepublished{YYYY-MM}
+
+\renewcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\ShortHeadings{Do Echo Foundation Models Read EF off Ventricular Size?}{Nguyen Tien}
+
+\title{Do Echocardiography Foundation Models Read Ejection Fraction off Ventricular Size?\\A Preregistered Audit}
+\author{\name Duc Nguyen Tien\aff{1}\orcid{0009-0008-7075-4496}}
+\affiliations{\num 1 \addr Independent Researcher, Vietnam}
+
+\abstract{%
+Left-ventricular ejection fraction (EF) is a motion quantity, yet it is also predictable from chamber size,
+because dilated ventricles usually contract poorly. We test whether echocardiography foundation models do so on EchoNet-Dynamic, holding labelled EF fixed.
+In a preregistered test on \NEval{} held-out videos, PanEcho's signed EF error
+changes by \CTwo{} points [\CTwoLo, \CTwoHi] per doubling of end-diastolic volume (EDV). Volume and EF labels come
+from one manual tracing, so label noise alone produces a negative slope of this kind: a simulation calibrated to published
+inter-observer variability gives \NoiseSlope{} points per doubling for a perfect predictor (plausible range
+\NoiseSlopeLo{} to \NoiseSlopeHi), which in the central setting meets the preregistered slope threshold by itself.
+Readouts that shrink towards the mean inherit only part of that term. In exploratory analyses with a
+gain-adjusted correction, the excess size slope at native sampling is \PanechoHeadExcess{} points [\PanechoHeadExcessLo, \PanechoHeadExcessHi] for PanEcho and \PanechoProbeExcess{} to \EchofmProbeExcess{} for
+linear probes on the frozen embeddings of PanEcho, EchoPrime, EchoCLIP and EchoFM (which saw these videos in
+pretraining). EchoPrime's retrieval output shows less than the other readouts at their primary sampling (\EchoprimeRetrievalCycleExcess; \EchoprimeRetrievalSparseExcess{} at sparse sampling), and
+PanEcho's excess has a smaller point estimate at the sampling where it is most accurate (\PanechoHeadCycleExcess). Shuffling or
+reversing the frames increases the estimated size reliance in every order-sensitive readout that still works on scrambled
+input. On \PedNKept{} EchoNet-Pediatric videos, in an exploratory analysis registered before any error was
+computed, only EchoPrime's retrieval output beats a constant predictor at its registered sampling, and its error
+shows no detectable slope on body surface area (\PedEchoprimeRetrievalBsa{} points per doubling [\PedEchoprimeRetrievalBsaLo, \PedEchoprimeRetrievalBsaHi]). We recommend reporting EF error stratified by ventricular size at fixed EF, with the label-noise term
+modelled explicitly.}
+
+\keywords{Echocardiography, Ejection fraction, Foundation models, Shortcut learning, Label noise, Preregistration}
+
+\begin{document}
+\twocolumn[\maketitle]
+
+\section{Introduction}
+Ejection fraction, $\mathrm{EF} = (\mathrm{EDV} - \mathrm{ESV})/\mathrm{EDV}$, drives decisions on heart-failure
+therapy, devices and cardiotoxicity monitoring. Video models estimate it from echocardiograms with errors close
+to inter-observer variability~\citep{ouyang2020echonet}, and foundation models trained on large clinical archives
+report EF as one of many downstream
+tasks~\citep{holste2025panecho,vukadinovic2026echoprime,christensen2024echoclip,kim2025echofm}.
+
+EF measures how much the ventricle empties, which requires motion. In clinical populations, however, EF and
+chamber size are coupled: a large end-diastolic volume (EDV) usually comes with low EF. A model can exploit this
+coupling and score well on average while underestimating EF in large hearts that contract normally and
+overestimating it in small hearts that do not. This is a shortcut in the sense of \citet{geirhos2020shortcut}. It
+matters because patients whose size and function decouple are those in whom an EF measurement changes
+management.
+
+We test for size reliance directly: holding labelled EF fixed, does a model's EF error depend on EDV? Measuring
+this on real labels has a trap. EDV, ESV and EF come from one tracing, so a ventricle traced too large also gets
+too high an EF label, and even a perfect predictor then shows a negative size slope. Our contributions are:
+\begin{itemize}
+\item a preregistered, size-stratified test of PanEcho on EchoNet-Dynamic, frozen and timestamped before the
+evaluation set was analysed (apart from a 10-video pilot);
+\item a simulation, calibrated to inter-observer studies, of the size slope that label tracing noise produces on
+its own, and a gain-adjusted correction for readouts that shrink towards the mean (exploratory);
+\item an exploratory comparison of PanEcho, EchoPrime, EchoCLIP and EchoFM through their EF outputs where available and
+linear probes on their embeddings, under temporal controls that scramble or remove motion.
+\end{itemize}
+
+\section{Related work}
+Echocardiography foundation models such as PanEcho~\citep{holste2025panecho},
+EchoPrime~\citep{vukadinovic2026echoprime}, EchoCLIP~\citep{christensen2024echoclip} and
+EchoFM~\citep{kim2025echofm} report strong EF accuracy, and CardioBench compared several of them zero-shot on
+EchoNet-Dynamic~\citep{taratynova2025cardiobench}, including a single frame-shuffle result in which PanEcho's error
+rose slightly and EchoPrime's fell. A non-foundation EchoNet model has been probed with shuffle, reversal and
+frozen-frame interventions~\citep{lin2026bloodwall}; order-agnostic frame pooling recovers most of the EF
+signal~\citep{smith2023temporal}, and a single still frame classifies reduced EF well~\citep{malins2025snapshot}.
+These results echo the single-frame bias of general video models~\citep{lei2023singleframe}. None of these studies
+asks which static cue a model uses. Shortcut learning~\citep{geirhos2020shortcut} predicts that a model will use LV
+size, because size and function are correlated in clinical data. We test that prediction at fixed EF and use
+temporal controls as evidence about the mechanism. Because traced labels carry inter-observer
+noise~\citep{malm2004contrast,thavendiranathan2013reproducibility,leclerc2019camus,he2023blinded,knackstedt2023spreading},
+we model how much of the effect that noise alone produces.
+
+\section{Setup}
+\paragraph{Data.} EchoNet-Dynamic~\citep{ouyang2020echonet} holds \NVideos{} apical four-chamber videos with EDV,
+ESV and EF from one expert tracing per video. The official TRAIN split (\NTrain{} videos) was used for exploration,
+probe fitting and recalibration; VAL plus TEST (\NEval{} videos, the \emph{evaluation set}) for every number
+reported here. These videos were not used for any fitting in this study, but EchoFM saw them during
+self-supervised pretraining, and two reporting rules below (EchoPrime's primary sampling and the exclusion of
+readouts worse than a constant predictor) were applied after looking at evaluation-set MAE. Dilation uses absolute EDV because the dataset has no body-surface area or sex:
+non-dilated $<106$\,mL and dilated $\ge 150$\,mL, the upper normal limits of biplane EDV for women and
+men~\citep{lang2015recommendations}; reduced EF $<40\%$ and preserved EF $\ge 50\%$. The four
+extreme cells (\CellNDR{} non-dilated reduced, \CellDR{} dilated reduced, \CellDP{} dilated preserved and
+\CellNDP{} non-dilated preserved; \NCells{} videos) enter only the within-band contrasts; the size slope uses all
+\NEval{} videos. Non-dilated reduced and dilated preserved are the \emph{decoupled} cells, where size and function
+disagree; the other two are \emph{coupled}.
+
+\paragraph{Models and readouts.} Weights and code are pinned to fixed
+revisions~\citep{panecho2025code,echoprime2024code,echoclip2023weights,echofm2026code}. PanEcho~\citep{holste2025panecho}
+has EF, LVEDV and LVESV heads, used zero-shot with its published EchoNet-Dynamic preprocessing.
+EchoPrime~\citep{vukadinovic2026echoprime} estimates EF by retrieval: the clip embedding queries the released
+candidate library (1,230,676 anonymised studies, 607,209 with an EF label) and the EF of the 50 nearest studies is
+averaged. The release carries no identifiers, so overlap with EchoNet-Dynamic cannot be checked.
+EchoCLIP~\citep{christensen2024echoclip} gives a zero-shot EF from prompt similarities; on this dataset it is offset
+by \EchoclipRawBias{} points (MAE \EchoclipRawMAE, correlation \EchoclipRawCorr, evaluation set), so we report this
+prompt-based output after a linear recalibration fitted on TRAIN (``zero-shot (recal.)'' in the tables). EchoFM~\citep{kim2025echofm} has no EF output. For every model we also fit a ridge
+probe on the clip-averaged embedding (penalty chosen by five-fold cross-validation on TRAIN, ordered native clips
+only) and apply it unchanged to all conditions.
+
+\paragraph{Temporal conditions.} Each video yields four clips of 16 frames from seeded random starts under three
+samplings: native (16 consecutive frames, about a third of a beat), cycle (stride $\mathrm{round}(\mathrm{fps}/16)$,
+about one second) and sparse (16 frames spread over the whole video, kept in order). Each clip is shown as
+acquired, reversed, shuffled, or as one of its frames repeated; predictions are averaged over the four clips.
+Conditions are paired within a video. Each readout is analysed at its primary sampling: native for all models
+except EchoPrime retrieval, whose MAE on native clips (\EchoprimeNativeMAE) exceeds that of a constant
+prediction of the TRAIN mean EF (\ConstMAE); it is analysed at cycle sampling, closer to its own protocol, with
+sparse sampling reported alongside. By the same rule, any condition whose MAE exceeds \ConstMAE{} is not
+interpreted. Probes were fitted on native clips, so their results at other samplings also test transfer.
+
+\paragraph{Estimands.} The signed error is predicted minus labelled EF. The \emph{size slope} is the
+$\log_2(\mathrm{EDV})$ coefficient in an ordinary least-squares regression of signed error on
+$\log_2(\mathrm{EDV})$ and a restricted cubic spline~\citep{harrell2015rms} of labelled EF (knots at the 5th, 35th,
+65th and 95th TRAIN percentiles), in EF points per doubling of EDV. The \emph{within-band contrasts} are the mean
+signed error of non-dilated minus dilated videos with reduced EF, and of dilated minus non-dilated videos with
+preserved EF. Intervals are 95\% video-level percentile bootstrap intervals~\citep{efron1979bootstrap}; condition
+differences use a paired bootstrap over videos. Exploratory contrast intervals use 10,000 resamples and slope,
+excess and paired-difference intervals 2,000 (seed 0), so they differ slightly from the preregistered intervals and
+between tables; they are not corrected for multiplicity.
+
+\paragraph{Preregistered test.} Before any evaluation-set statistic was computed, apart from the overall MAE of a
+10-video pilot described below, we froze two hypotheses for
+PanEcho, native ordered clips. C1: both within-band contrasts in the predicted direction (reduced band $>0$,
+preserved band $<0$), each 95\% interval excluding zero and each estimate at least 2 points in magnitude
+(10,000 bootstrap resamples, cells resampled independently). C2: size slope $<0$, interval excluding zero, estimate
+at most $-1.5$ (2,000 resamples). As preregistered, one-sided $p$-values are bootstrap tail proportions (the
+fraction of resamples on the wrong side of zero), not null-calibrated tests, so their floors are \PFloorBoot{} and \PFloorSlope; C1 takes the larger $p$ of its two parts. Holm's step-down
+procedure~\citep{holm1979simple} at $\alpha=0.05$ is applied over C1 and C2. The protocol is registered on
+OSF~\citep{foster2017osf} as~\citep{nguyentien2026prereg}, frozen on 2026-12-10,\footnote{Frozen-file SHA-256:
+\newline\texttt{90bd578859e8f33047b11787a6d734da}\newline\texttt{c0bf87f3d2aa73ee6051c68b9f32ee46}; the file and
+its proof are in the code repository.} and the frozen file is timestamped with OpenTimestamps~\citep{opentimestamps},
+attested in Bitcoin block 979554. PanEcho predictions for all videos were computed before the freeze and stored
+with a hash recorded in the frozen file; no evaluation-set statistic was computed from them before the freeze,
+but a 10-video pilot whose overall MAE was inspected included 3 TEST videos.
+
+\paragraph{Deviations and other preregistered analyses.} Two exploratory analyses changed. The preregistration
+named ESV-defined cells as a label-noise check; because ESV comes from the same tracing, we replaced it with the
+simulation below. It also named cross-fitted probes; we fit each probe once on TRAIN and apply it to the held-out
+videos, which needs no cross-fitting because no evaluated video is used for fitting. All other preregistered exploratory analyses are reported, the size slope at cycle and sparse sampling as
+its gain-adjusted excess, in Sec.~\ref{sec:results} and
+Tables~\ref{tab:sampling} and~\ref{tab:transforms}. The EchoNet-Pediatric replication was run under the amendment
+described next, because Pediatric reports no volumes in millilitres.
+
+\paragraph{EchoNet-Pediatric amendment.} The EchoNet-Pediatric dataset~\citep{reddy2023pediatric} has \PedNVideos{} apical
+four-chamber videos of \PedNPatients{} children (median age \PedAgeMedian{} years; \PedNReduced{} videos with EF
+below 40 after exclusions). Excluding videos with missing or implausible weight or height (\PedNExcluded) leaves
+\PedNKept{} videos of \PedNKeptPatients{} patients. Nothing is fitted on Pediatric: every readout, probe, spline
+knot and recalibration is the one fitted on EchoNet-Dynamic TRAIN. The primary estimand is the size slope of
+signed error on $\log_2$ body surface area (BSA, Mosteller formula) with the same EF spline; BSA is measured apart
+from the echo, so no label-noise or gain correction applies. The secondary estimand uses $\log_2$ apparent
+left-ventricular size on the image (area--length volume of the larger traced frame in pixel units,
+\PedNApparent{} videos with a usable tracing); it shares tracing noise with the label and is reported raw. For
+order-sensitive readouts we also report the paired change in the BSA slope when frames are shuffled. A readout whose
+MAE exceeds that of a constant predictor equal to the Pediatric label mean (a stricter bar than a constant fitted
+on Dynamic TRAIN) is not interpreted, and size reliance is
+said to replicate for a readout if its BSA slope is negative with an interval excluding zero. Intervals resample
+patients (2,000 resamples). The analysis is exploratory: it was designed after the Dynamic results were known,
+each readout is evaluated only at its registered sampling, and nothing is corrected for multiplicity. The amendment, with the analysis code fixed by hash, was registered on OSF
+as~\citep{nguyentien2026pedamend} and timestamped with OpenTimestamps (Bitcoin block 979644) on 2026-12-11, after
+the Pediatric labels and tracings had been inspected (including the agreement of tracing-derived with labelled EF),
+a few videos had been decoded to check the input format and PanEcho's predictions had been stored, but before any
+Pediatric error, MAE or slope was computed.
+
+\paragraph{Label noise and gain.} Write labelled EF as true EF plus noise $n$, and a readout as
+$a + g\,\mathrm{EF}_{\text{true}} + s + \varepsilon$, with gain $g$ and a size-dependent part $s$. Because least
+squares is linear in the response and $(g-1)$ times labelled EF is absorbed by the spline, the observed slope is
+the slope of $s + \varepsilon$ plus $g\,N$, where $N$ is the slope of $-n$: the slope a perfect predictor would
+show. We simulate $N$ on the evaluation labels, treating them as true values, by multiplying EDV and ESV by
+$\exp(e)$ with $e$ bivariate normal (100 replicates per setting). The perfect predictor outputs the unperturbed EF,
+and its error is regressed on the perturbed $\log_2(\mathrm{EDV})$ and the spline of the perturbed EF, exactly as for
+real readouts. The settings use per-reading relative SDs of 5/8\%, 7/11\%
+and 9/14\% for EDV/ESV and error correlations 0.2, 0.4 and 0.6. The central relative SDs are the per-reading
+inter-observer SDs of biplane tracing in \citet{malm2004contrast} (7.2\% and 11.2\%, rounded); the correlation is not
+published per video, and 0.4 is derived from the same study by the delta method, while reader-level offsets are
+much more strongly correlated~\citep{knackstedt2023spreading}. Per-reading EF noise SDs in inter-observer studies
+range from about 4 to 8 points~\citep{malm2004contrast,thavendiranathan2013reproducibility,leclerc2019camus}; we
+call a setting plausible if its implied EF noise SD lies between 3.5 and 6.0 points. This window is our judgement:
+the figures above 6 points include systematic between-reader offsets or compare different views and
+methods~\citep{leclerc2019camus,he2023blinded}, but single-plane clinical labels could be noisier than the biplane
+studies, so we also report the most extreme setting. The central setting implies an EF noise SD of \NoiseSD{} points and
+$N=$\,\NoiseSlope{} (Monte Carlo SD \NoiseMCSD); \NoiseNPlaus{} of \NoiseNGrid{} settings are plausible
+(Table~\ref{tab:noise}). The gain is the EF coefficient of
+the readout regressed on labelled EF and $\log_2(\mathrm{EDV})$, divided by the reliability of the EF labels,
+$1-\sigma_n^2/\mathrm{Var}(\text{labelled EF})$ on the evaluation set (\Reliability{} in the central setting); the
+bootstrap re-estimates the gain in every resample. The \emph{excess slope}, observed slope minus $g\,N$, estimates the size
+reliance not explained by label noise; the range recomputes it under each plausible setting with that setting's
+reliability. The correction is linear and approximate and assumes noise independent of model error; it does not
+remove a systematic size-dependent bias in the tracings themselves. Excess intervals reflect sampling only.
+
+\section{Results}\label{sec:results}
+\paragraph{Preregistered test.} On the evaluation set, PanEcho over-predicts EF in small relative to large hearts
+within the reduced band (\CoA{} points [\CoALo, \CoAHi], one-sided $p<\PFloorBoot$) and under-predicts it in large
+hearts within the preserved band (\CoB{} [\CoBLo, \CoBHi], $p=\PCoB$). The size slope is \CTwo{} points per
+doubling [\CTwoLo, \CTwoHi], $p<\PFloorSlope$. Both hypotheses pass the preregistered Holm step (adjusted $p=\PHolmCOne$ for C1 and $<\PHolmCTwoBound$ for C2)
+and their effect-size thresholds. Because the tail proportions are not calibrated $p$-values, the Holm step is the
+preregistered decision rule rather than a guarantee of family-wise error control; all three intervals also exclude zero. The thresholds, however, did not account for label noise: in the central setting
+a perfect predictor already shows a slope of \NoiseSlope{} and a reduced-band contrast of \NoiseRed{} points
+(preserved band \NoisePres). The preregistered result therefore establishes that PanEcho's error depends on EDV at
+fixed labelled EF, not by itself that PanEcho relies on size; the label-noise correction below addresses that
+question and is exploratory.
+
+\begin{table*}[t]
+\centering\scriptsize\setlength\tabcolsep{3pt}
+\caption{Evaluation set ($n=$\,\NEval), ordered frames at each readout's primary sampling. ND: non-dilated, D: dilated. Contrasts and slopes in
+EF points with 95\% bootstrap intervals (re-drawn here, so the PanEcho intervals differ slightly from the
+preregistered ones in the text). Gain: attenuation-corrected EF coefficient. Excess: observed slope minus gain
+$\times$ central noise slope (\NoiseSlope), with its range over plausible noise settings. Probes are ridge
+regressions fitted on TRAIN. Everything except the PanEcho head's preregistered estimands is exploratory.}
+\label{tab:readouts}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lccccccc}
+\toprule
+Readout & MAE & Reduced EF: ND $-$ D & Preserved EF: D $-$ ND & Size slope & Gain & Excess slope & Excess range \\
+\midrule
+\input{tables/readouts}
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/size-slopes.pdf}
+\caption{Excess size slope (observed minus gain-adjusted label-noise slope, central setting) with ordered frames
+(dots, 95\% CI) and shuffled frames (crosses; omitted where the shuffled readout is worse than a constant
+predictor). Negative values mean lower predicted EF for larger ventricles at the same labelled EF.}
+\label{fig:slopes}
+\end{figure}
+
+\paragraph{Across models.} Every readout shrinks towards the mean (gains \EchoclipZeroShotRecalGain{} to
+\PanechoProbeGain), so it inherits only part of the noise term (Table~\ref{tab:readouts},
+Fig.~\ref{fig:slopes}). The excess is \PanechoHeadExcess{} [\PanechoHeadExcessLo, \PanechoHeadExcessHi] for
+PanEcho's head, \EchoclipZeroShotRecalExcess{} for recalibrated EchoCLIP, and between \PanechoProbeExcess{} and
+\EchofmProbeExcess{} for the four embedding probes; it stays negative across the plausible noise range for all of
+these. At the most extreme grid setting, outside the plausible range (EF noise SD \NoiseSDExtreme,
+$N=$\,\NoiseSlopeExtreme), \NExtremeNeg{} of \NReadouts{} readouts keep a negative excess, PanEcho's head only
+\PanechoHeadExcessExtreme, while the PanEcho probe (\PanechoProbeExcessExtreme) and EchoPrime retrieval
+(\EchoprimeRetrievalExcessExtreme) turn positive. EchoPrime's retrieval output shows the least, with an excess of
+\EchoprimeRetrievalExcess{} [\EchoprimeRetrievalExcessLo, \EchoprimeRetrievalExcessHi] at cycle sampling, where its
+within-band contrasts are indistinguishable from zero, while a probe on the same encoder shows
+\EchoprimeProbeExcess. The comparison is not sampling-matched: the probe works only on native clips and the
+retrieval output only at cycle and sparse sampling (Table~\ref{tab:sampling}). This is consistent with size information being present in EchoPrime's representation and
+partly averaged out by retrieval; the neighbours' EF is widely spread (mean SD \EchoprimeNnSd{} points, \EchoprimeNnSdRed{}
+for reduced and \EchoprimeNnSdPres{} for preserved labelled EF), consistent with its strong shrinkage.
+
+\paragraph{Frame sampling.} The preregistration also asked whether the effects hold at other samplings
+(Table~\ref{tab:sampling}). PanEcho's reduced-band contrast and excess hold at cycle and sparse sampling, but its
+preserved-band contrast no longer excludes zero (cycle \PanechoHeadCyclePres{} [\PanechoHeadCyclePresLo,
+\PanechoHeadCyclePresHi]), and its excess is smaller at cycle sampling (\PanechoHeadCycleExcess), where it is also
+most accurate. EchoPrime retrieval shows more size reliance at sparse sampling (\EchoprimeRetrievalSparseExcess)
+than at cycle sampling, at the same accuracy. EchoCLIP is unaffected by sampling. Among probes, which were fitted
+on native clips, EchoFM keeps its excess at sparse sampling and the PanEcho probe loses it at cycle sampling.
+The size of the excess therefore depends on how frames are sampled, while its sign is negative in all usable
+cells except one.
+
+\paragraph{Changing frame order.} Table~\ref{tab:conditions} gives the change in excess slope when the same frames are
+shown in another order. Shuffling makes the excess more negative for every order-sensitive readout that still
+works on shuffled input (PanEcho head \PanechoHeadShuffleDiff, PanEcho probe \PanechoProbeShuffleDiff, EchoFM probe
+\EchofmProbeShuffleDiff, EchoPrime retrieval \EchoprimeRetrievalShuffleDiff), and so does reversal, which a
+physical EF estimate would ignore. These are within-readout comparisons on the same videos and labels; they
+depend on the gain correction only through the change in gain between conditions, and the raw slopes move the
+same way (Table~\ref{tab:transforms}). EchoCLIP is a frame model and
+is unaffected by order by construction. With a single repeated frame the readouts shrink strongly and the
+gain-corrected excess of PanEcho's head moves towards zero (\PanechoHeadSingleDiff), while its within-band contrasts
+reverse sign (\PanechoHeadSingleRed{} reduced, \PanechoHeadSinglePres{} preserved; Table~\ref{tab:transforms}); we do
+not interpret this column further, because the linear correction is least reliable where predictions are most
+compressed. EchoFM's probe on
+single frames and EchoPrime's probe on shuffled frames are outside the working range (MAE \EchofmProbeSingleMAE{}
+and \EchoprimeProbeShuffleMAE).
+
+\begin{table*}[t]
+\centering\footnotesize\setlength\tabcolsep{6pt}
+\caption{Change in excess slope relative to ordered frames at the same sampling (exploratory; paired bootstrap
+95\% intervals, uncorrected). Negative means more size reliance. n/a: MAE above a constant predictor (\ConstMAE).}
+\label{tab:conditions}
+\begin{tabular}{lccc}
+\toprule
+Readout & Reversed & Shuffled & Single frame \\
+\midrule
+\input{tables/conditions}
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\scriptsize\setlength\tabcolsep{4pt}
+\caption{Ordered frames at each sampling (exploratory). Contrasts and excess slope (central noise setting) in EF
+points with 95\% bootstrap intervals. Probes were fitted on native clips. n/a: MAE above a constant predictor
+(\ConstMAE).}
+\label{tab:sampling}
+\begin{tabular}{llcccc}
+\toprule
+Readout & Sampling & MAE & Reduced EF: ND $-$ D & Preserved EF: D $-$ ND & Excess slope \\
+\midrule
+\input{tables/sampling}
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\scriptsize\setlength\tabcolsep{4pt}
+\caption{Frame transforms at each readout's primary sampling (exploratory): within-band contrasts and raw size
+slope (not gain-corrected) in EF points with 95\% bootstrap intervals. n/a: MAE above a constant predictor
+(\ConstMAE).}
+\label{tab:transforms}
+\begin{tabular}{llcccc}
+\toprule
+Readout & Frames & MAE & Reduced EF: ND $-$ D & Preserved EF: D $-$ ND & Size slope \\
+\midrule
+\input{tables/transforms}
+\end{tabular}
+\end{table*}
+
+\paragraph{Other preregistered exploratory analyses.} With quantile cuts (TRAIN EDV median \QuantND\,mL and 75th
+percentile \QuantD\,mL), PanEcho's within-band contrasts are \QuantRed{} (reduced) and \QuantPres{} (preserved).
+The gap between PanEcho's EF head and the EF implied by its LVEDV and LVESV heads is larger in decoupled than in coupled
+cells by \CFour{} points [\CFourLo, \CFourHi], too small to matter. Mean absolute changes of PanEcho's EF under
+reversal and shuffling are \PanechoMeanAbsReverse{} and \PanechoMeanAbsShuffle{} points. A size-only predictor
+(non-increasing isotonic fit of EF on EDV, fitted on TRAIN) has mean signed errors of \FloorNDR{} and \FloorDP{} points in the two
+decoupled cells, far larger than any model's.
+
+\begin{table}[t]
+\centering\scriptsize\setlength\tabcolsep{3pt}
+\caption{Simulated label-noise slope $N$ of a perfect predictor on the evaluation labels (100 replicates; Monte
+Carlo SD in brackets). EDV, ESV: relative SD per reading; EF SD: implied EF label noise. Plausible: implied EF noise SD between 3.5 and 6.0 points.}
+\label{tab:noise}
+\begin{tabular}{cccccc}
+\toprule
+EDV & ESV & Corr. & EF SD & $N$ & Plausible \\
+\midrule
+\input{tables/noise}
+\end{tabular}
+\end{table}
+
+\paragraph{EchoNet-Pediatric.} At its registered sampling, only \PedNInterpreted{} of \PedNReadouts{} readouts beats the
+constant predictor (MAE \PedConstMAE; Table~\ref{tab:pediatric}): EchoPrime's retrieval output, which also showed the least size
+reliance on Dynamic. Every other readout, including PanEcho's EF head, is less accurate than the label mean on
+children and is not interpreted; we did not register other samplings or a recalibration on Pediatric, so this
+does not show that these models cannot rank EF in children. EchoPrime retrieval's slope on BSA is \PedEchoprimeRetrievalBsa{} points per
+doubling [\PedEchoprimeRetrievalBsaLo, \PedEchoprimeRetrievalBsaHi], so the registered criterion for replication
+is not met. On apparent size its slope is \PedEchoprimeRetrievalApp{}
+[\PedEchoprimeRetrievalAppLo, \PedEchoprimeRetrievalAppHi], the sign that shared tracing noise alone produces, as
+on Dynamic. Shuffling the frames changes its BSA slope by \PedEchoprimeRetrievalShuf{}
+[\PedEchoprimeRetrievalShufLo, \PedEchoprimeRetrievalShufHi], but the shuffled readout is itself less accurate
+than the constant predictor, so we do not interpret this change. BSA and apparent
+size correlate at only \PedCorrBsaApparent{} across videos, so pixel size on these images is not a proxy for body
+size.
+
+\begin{table*}[t]
+\centering\small\setlength\tabcolsep{5pt}
+\caption{EchoNet-Pediatric, exploratory (\PedNKept{} videos; all readouts fitted on EchoNet-Dynamic TRAIN, each at its registered sampling). Slopes in EF points
+per doubling with 95\% patient-level intervals. BSA: body surface area (primary). App.: apparent A4C size in pixels
+(secondary, shares tracing noise with the label). Shuf.: shuffled minus original BSA slope. n/a: MAE above the
+constant predictor (\PedConstMAE), not interpreted.}
+\label{tab:pediatric}
+\begin{tabular}{llcccc}
+\toprule
+Readout & Samp. & MAE & BSA & App. & Shuf. \\
+\midrule
+\input{tables/pediatric}
+\end{tabular}
+\end{table*}
+
+\section{Limitations}
+The label-noise correction depends on inter-observer figures from other cohorts, most of them biplane, on an
+assumed error correlation that no study reports, and on a linear gain model; the absolute excess slopes carry that
+uncertainty, while comparisons within a readout depend on it much less. Dilation uses absolute volumes because body
+size and sex are not available. All results come from the apical four-chamber view and, apart from the Pediatric replication, from one dataset;
+on children only one readout could be interpreted, so the replication neither confirms nor rules out size
+reliance in the others. BSA measures body size, not ventricular dilation, and in children it tracks age, so a null
+BSA slope does not test reliance on chamber size visible in the image. PanEcho, EchoPrime and EchoCLIP
+were trained elsewhere, so their errors also reflect dataset shift; EchoFM saw these videos during pretraining. The
+probes are linear and fitted on the native condition only. The hypotheses were chosen after seeing TRAIN results,
+only the PanEcho analysis was preregistered, and its thresholds did not anticipate the label-noise term.
+EchoPrime's primary sampling and the exclusion rule were chosen after seeing evaluation-set accuracy, and the
+excess depends on frame sampling (Table~\ref{tab:sampling}). EchoPrime's candidate library cannot be checked for
+overlap with EchoNet-Dynamic. The excess is an association of error with EDV at fixed labelled EF; it may include
+other static cues that track size, non-linear shrinkage, or size-dependent tracing bias, and the gain is itself
+estimated with error, whose effect on the excess we did not simulate. This is a
+retrospective benchmark study with no clinical claim.
+
+\section{Conclusion}
+On EchoNet-Dynamic, at a fixed labelled EF, all seven readouts we tested assign lower EF to larger ventricles. Part of that slope is what
+manual tracing noise in the labels produces on its own; in exploratory analyses with a gain-adjusted correction, PanEcho and linear probes
+on all four models' embeddings keep an excess of \PanechoProbeExcess{} to \EchofmProbeExcess{} EF points per
+doubling of EDV at native sampling, smaller or absent at some other samplings and larger at one, and it grows in order-sensitive readouts when
+frame order is scrambled. EchoPrime's retrieval output shows less than the other readouts at their primary sampling,
+although a probe shows that its encoder encodes size too. In an exploratory analysis on children, where it alone
+beats a constant predictor at its registered sampling, its error shows no detectable slope on body surface area,
+which measures body rather than chamber size; its slope on apparent image size, which shares label noise, is
+\PedEchoprimeRetrievalApp{} [\PedEchoprimeRetrievalAppLo, \PedEchoprimeRetrievalAppHi] points per doubling. As a benchmark diagnostic, EF evaluations should report error
+stratified by ventricular size at fixed EF and model the label-noise term explicitly, since a size-blind perfect
+predictor would, in the central noise setting, already meet the preregistered slope threshold.
+
+\acks{The author conceived the study, designed and preregistered the analyses, made every analysis and reporting
+decision, decided every claim, and read and revised every paragraph of the manuscript; the author takes full
+responsibility for its content. AI tools were used under the author's supervision within the author's research
+workflow: an AI coding assistant implemented the analysis code and produced initial drafts of
+text that the author revised, and large language models from several providers served as
+independent pre-submission reviewers whose comments the author assessed. All reported numbers are generated by script
+from saved run outputs, every reference was checked against its source, and no AI tool generated or altered
+experimental data.
+
+This work received no external funding.}
+
+\ethics{Both datasets were collected at Stanford with approval of the Stanford University Institutional Review
+Board~\citep{ouyang2020echonet,reddy2023pediatric} and released de-identified. We accessed them under Stanford's
+research-use agreements, which prohibit re-identification and redistribution. This secondary analysis involved no
+contact with patients and no new data collection.}
+
+\coi{The author declares no conflicts of interest.}
+
+\data{EchoNet-Dynamic~\citep{ouyang2020echonetdata} and EchoNet-Pediatric~\citep{reddy2023pediatric} are available from
+Stanford AIMI under their research-use agreements; we do not redistribute videos, labels or per-video predictions. Analysis code, the preregistration and aggregate results
+are at \coderepo. Per-run SHA-256 hashes of the predictions, model revisions, seeds and hardware are recorded
+there. Readers with access to the datasets regenerate the predictions with the released inference scripts, the
+public model weights at the pinned revisions and EchoPrime's public candidate library, and check them against these
+hashes; \texttt{scripts/build\_paper\_assets.py} then regenerates every EchoNet-Dynamic number,
+recomputes the preregistered test with its frozen seed and checks it against the stored output, and
+\texttt{scripts/pediatric\_assets.py} regenerates the EchoNet-Pediatric numbers.}
+
+\bibliography{references}
+\end{document}
